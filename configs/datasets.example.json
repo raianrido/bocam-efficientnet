@@ -1,0 +1,25 @@
+{
+  "_note": "Copy to configs/datasets.json and edit. Only DATA-related settings and run scope go here; model/training parameters live in locked_params.json and are rejected here.",
+  "rice": {
+    "data_root": "data/rice",
+    "classes": null,
+    "group_regex": null,
+    "run_folds": [0, 1, 2, 3, 4],
+    "seeds": [0],
+    "cams": ["gradcampp"],
+    "baselines": ["convnext_tiny"],
+    "ablations": ["extra_finetune", "fixed_alpha"],
+    "ablation_cam": "gradcampp",
+    "xai": false
+  },
+  "maize": {
+    "data_root": "data/maize",
+    "classes": null,
+    "group_regex": null,
+    "run_folds": [0],
+    "seeds": [0],
+    "cams": ["gradcampp"],
+    "baselines": [],
+    "xai": false
+  }
+}

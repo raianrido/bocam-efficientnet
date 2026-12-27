@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "BO-CAM-EfficientNet"
+type: software
+license: MIT
+repository-code: "https://github.com/raianrido/bocam-efficientnet"
+authors:
+  - family-names: Quach
+    given-names: "<given names>"
+  - family-names: Nguyen
+    given-names: "<given names>"
+  - family-names: Thai-Nghe
+    given-names: "<given names>"
+preferred-citation:
+  type: article
+  title: "BO-CAM-EfficientNet: A Visualization-Driven Optimization Approach for Enhanced Plant Disease Detection"
+  journal: "Journal of Information and Telecommunication"
+  authors:
+    - family-names: Quach
+      given-names: Luyl-Da
+    - family-names: Nguyen
+      given-names: Chi Ngon
+    - family-names: Thai-Nghe
+      given-names: Nguyen
+  notes: "Under revision; volume, pages and DOI to be added after publication."

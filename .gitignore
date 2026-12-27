@@ -1,0 +1,27 @@
+# experiment outputs and caches
+runs/
+cache/
+data/
+*.pt
+*.pth
+*.npy
+*.npz
+log.txt
+
+# local configuration
+configs/datasets.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
