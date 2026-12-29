@@ -7,61 +7,9 @@ The pipeline was written for plant leaf-disease classification (EfficientNetV2-S
 ## What it does
 
 For each outer fold and random seed:
-
-```mermaid
-flowchart LR
-    A\[Image folders] --> B\[Grouped stratified<br/>K-fold split]
-    B --> C\[Stage 1: train baseline<br/>EfficientNetV2-S]
-    C --> D\[Compute CAMs on the<br/>training set once]
-    D --> E\[Stage 2: threshold CAM at α<br/>mask images, pre-train,<br/>fine-tune on originals]
-    E --> F{Bayesian optimisation<br/>of α on VALIDATION}
-    F -->|next α| E
-    F -->|α\*| G\[Evaluate on TEST once]
-    C --> G
-    G --> H\[Statistics, ablations,<br/>XAI metrics, tables]
-```
-
-1. **Stage 1** trains the baseline classifier with early stopping on the validation set.
-2. **CAMs** (Grad-CAM, Grad-CAM++, Eigen-CAM, EigenGrad-CAM, Ablation-CAM) are computed once per method on the training images. They do not depend on α, so each BO step only re-applies the threshold.
-3. **Stage 2** builds binary masks by thresholding the CAMs at α (on a 7 × 7 grid by default), pre-trains a fresh model on the masked images, then fine-tunes it on the original images.
-4. **Bayesian optimisation** (Gaussian process, Matérn ν = 2.5, UCB) searches α ∈ \[0, 1] to maximise macro-F1 on the **validation** set. The test set is used exactly once, for the selected α\*.
-5. **Evaluation** compares every method with the baseline on identical test images, and writes publication-ready tables.
-
-## Features
-
-* **Leakage-safe splits.** `StratifiedGroupKFold` keeps every augmented copy of an image in the same subset (`--group-regex`). The split is saved to `splits.json` and checked for group leakage.
-* **No test-set tuning.** Early stopping, BO and model selection use validation data only. `--bo-split test` exists only to show the bias of tuning on test data.
-* **Fair comparisons.** Comparison models (EfficientNet-B0, MobileNetV2, DenseNet-201, DenseNet-201 + SVM, ResNet-50, ConvNeXt-T, and an EfficientNet-B0 + MobileNetV2 ensemble) are retrained on the same splits with the same preprocessing.
-* **Ablations with same-budget controls:**
-
-  * additional fine-tuning without masks (same number of extra epochs);
-  * a fixed α instead of BO;
-  * random search with the same budget;
-  * masked pre-training without fine-tuning;
-  * random masks of equal area;
-  * inverted masks.
-* **Statistics:**
-
-  * exact McNemar tests with Holm correction;
-  * fold-level Wilcoxon signed-rank tests;
-  * bootstrap confidence intervals;
-  * wins/ties/losses across runs.
-* **Metrics:**
-
-  * accuracy, macro precision/recall/F1;
-  * macro ROC-AUC and expected calibration error;
-  * per-class results and confusion matrices.
-* **Explanation quality:**
-
-  * Deletion/Insertion AUC and Average Drop / Increase in Confidence;
-  * optional pointing game and IoU when lesion masks are available.
-* **Circularity check:** out-of-fold CAMs (`--cam-source oof`), where each training image's CAM comes from a model that never saw it.
-* **Robust long runs:**
-
-  * every result is written atomically, and an interrupted run resumes where it stopped, down to the individual BO evaluation;
-  * AMP with automatic fp32 fallback and NaN checks.
-* **Locked-parameter runs on new datasets** (`run\_crops.py`): the same 35 model/training/BO parameters are enforced across datasets and verified before and after each run.
-* **Outputs ready for a paper:** CSV, Markdown and LaTeX tables, plus vector figures.
+    <p width="30%" align="center" valign="middle">
+      <img src="BO_CAM.png" width="1000px" style="border-radius: 50%;" alt="BO_CAM">
+    </p>
 
 ## Installation
 
